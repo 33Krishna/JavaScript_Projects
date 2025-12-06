@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multiselect using Choosen Plugin</title>
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <!-- Chosen CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/chosen/1.8.7/chosen.min.css">
+  <style>
+    .chosen-container-multi .chosen-choices, .chosen-container .chosen-drop {
+      width: 40%;
+    }
+    
+  </style>
+</head>
+<body>
+  <div class="container mt-5">
+    <h2>Chosen Multiselect Example</h2>
+    <form>
+      <div class="form-group">
+        <label for="langOpt">Choose options:</label>
+        <select name="langOpt[]" multiple id="langOpt" class="form-control chosen-select">
+          <option value="C++">C++</option>
+          <option value="C#">C#</option>
+          <option value="Java">Java</option>
+          <option value="Objective-C">Objective-C</option>
+          <option value="JavaScript">JavaScript</option>
+          <option value="Perl">Perl</option>
+          <option value="PHP">PHP</option>
+          <option value="Ruby on Rails">Ruby on Rails</option>
+          <option value="Android">Android</option>
+          <option value="iOS">iOS</option>
+          <option value="HTML">HTML</option>
+          <option value="XML">XML</option>
+        </select>
+      </div>
+    </form>
+  </div>
+
+  <!-- jQuery -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <!-- Chosen JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/chosen/1.8.7/chosen.jquery.min.js"></script>
+  <script>
+    $(document).ready(function() {
+      console.log("Document is ready!");
+      $(".chosen-select").chosen({
+        width: '100%',
+        placeholder_text_multiple: 'Select Languages',
+        no_results_text: 'No results matched'
+      });
+    });
+  </script>
+</body>
+</html>

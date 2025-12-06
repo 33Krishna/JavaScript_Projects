@@ -1,0 +1,67 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head> 
+	<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery Multiselect 04</title>
+
+	<!-- CDN for CSS of chosen plugin -->
+	<link rel="stylesheet" href= 
+"https://cdnjs.cloudflare.com/ajax/libs/chosen/1.8.7/chosen.min.css"
+		crossorigin="anonymous"
+		referrerpolicy="no-referrer" /> 
+</head> 
+
+<body> 
+	<form> 
+		<select id="select" multiple 
+				style="width:330px"> 
+			<optgroup label="VEG"> 
+				<option value="1">Salad</option> 
+				<option value="2">Pasta</option> 
+				<option value="3">Vegan Pizza</option> 
+			</optgroup> 
+			<optgroup label="NON-VEG"> 
+				<option value="4">Chicken</option> 
+				<option value="5">Mutton</option> 
+				<option value="6">Steak</option> 
+			</optgroup> 
+			<optgroup label="BEVERAGE"> 
+				<option value="4">Water</option> 
+				<option value="5">Soda</option> 
+				<option value="6">Wine</option> 
+			</optgroup> 
+		</select> 
+	</form> 
+    <!-- CDN of jQuery -->
+	<script src= 
+    "https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"> 
+        </script> 
+        <!-- CDN for chosen plugin -->
+        <script src= 
+    "https://cdnjs.cloudflare.com/ajax/libs/chosen/1.8.7/chosen.jquery.min.js"
+            crossorigin="anonymous"
+            referrerpolicy="no-referrer"> 
+        </script> 
+    
+        <!-- CDN for multiselect jquery plugin -->
+        <script src= 
+    "https://cdnjs.cloudflare.com/ajax/libs/multi-select/0.9.12/js/jquery.multi-select.min.js"
+            crossorigin="anonymous" referrerpolicy="no-referrer"> 
+        </script> 
+	<script> 
+		// Initiating the chosen plugin 
+		$(document).ready(function() 
+		{			 
+			$("#select").chosen({ 
+				// This option restricts the number 
+				// of items for selection 
+				max_selected_options: 4, 
+				// This option keeps the dropdown 
+				// open till the selection 
+				hide_results_on_select: false, 
+			}); 
+		}) 
+	</script>	 
+</body> 
+</html>

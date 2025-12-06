@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movable Cursor</title>
+</head>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        color: #fff;
+        box-sizing: border-box;
+    }
+    html, body {
+        height: 100%;
+        width: 100%;
+    }
+    #main {
+        height: 100%;
+        width: 100%;
+        background-color: black;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .cursor {
+        height: 20px;
+        width: 20px;
+        background-color: #fff;
+        mix-blend-mode: difference;
+        border-radius: 50%;
+        position: absolute;
+        transition: all linear 0.2s;
+    }
+    h1 {
+        font-size: 6vw;
+        font-weight: 900;
+    }
+</style>
+<body>
+    <div id="main">
+        <div class="cursor"></div>
+        <h1>RATI KRISHNA</h1>
+    </div>
+
+    <script>
+        var main = document.querySelector("#main")
+        var crsr = document.querySelector(".cursor")
+
+        main.addEventListener("mousemove", function(zod){
+            crsr.style.left = zod.x+"px"
+            crsr.style.top = zod.y+"px"
+        })
+    </script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Js Practice - Add Friend Req. Button</title>
+    <style>
+      html, body {
+        height: 100%;
+        width: 100%;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        font-family: 'Gilroy';
+        box-sizing: border-box;
+      }
+      body #card {
+        background-color: antiquewhite;
+        width: 275px;
+        height: 350px;
+        border-radius: 10px;
+        padding: 17px;
+        text-align: center;
+      }
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: cornflowerblue;
+      }
+      #card img {
+        object-fit: cover;
+        object-position: center;
+        height: 50%;
+        width: 100%;
+        border-radius: 10px;
+      }
+      #card h1 {
+        font-size: 25px;
+        margin: 10px 0;
+      }
+      #card h5 {
+        font-size: 20px;
+        color: red;
+        margin: 10px;
+      }
+      #card button {
+        background-color: blueviolet;
+        color: blanchedalmond;
+        border: none;
+        border-radius: 50px;
+        padding: 8px 6px;
+        font-weight: 800;
+        cursor: pointer;
+        margin: 5px;
+      }
+    </style>
+</head>
+<body>
+  <div id="card">
+    <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8bW9kZWx8ZW58MHwwfDB8fHww&auto=format&fit=crop&w=400&q=60">
+    <h1>Angel Aarna</h1>
+    <h5>Stranger</h5>
+      <button id="add">Add Friend</button>
+  </div>
+  
+  <script>
+    var isStatus = document.querySelector("h5")
+    var addFriend = document.querySelector("#add")
+    var check = 0 
+
+    addFriend.addEventListener("click",function(){
+      if(check == 0){
+        isStatus.innerHTML = "Friends"
+        isStatus.style.color = "green"
+        addFriend.innerHTML = "Remove Friend"
+        check = 1
+      }else{
+        isStatus.innerHTML = "Stranger"
+        isStatus.style.color = "red"
+        addFriend.innerHTML = "Add Friend"
+
+        check = 0
+      }
+    })
+  </script>
+</body>
+</html>

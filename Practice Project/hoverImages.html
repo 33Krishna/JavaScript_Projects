@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Effect on Picture</title>
+    <style>
+        html, body {
+            height: 100%;
+            width: 100%;
+        }
+        #main {
+            height: 100%;
+            width: 100%;
+            background-color: #111;
+            color: #fff;
+            position: relative;
+        }
+        .elem {
+            height: 100px;
+            width: 100%;
+            border-bottom: 2px solid #fff;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+        }
+        .elem h1 {
+            font-size: 5vw;
+            mix-blend-mode: difference;
+            z-index: 9;
+            position: relative;
+        }
+        .elem img {
+            height: 98px;
+            width: 86px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center;
+            position: absolute;
+            opacity: 0;
+            transition: all linear 0.3s;
+            transform: translate(-50%,-50%);
+        }
+    </style>
+</head>
+<body>
+    <div id="main">
+        <div class="elem">
+            <h1>Openheimer</h1>
+            <img src="https://images.unsplash.com/photo-1695990190036-9a2c311b0e67?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" alt="">
+        </div>
+        <div class="elem">
+            <h1>Virat Kohli</h1>
+            <img src="https://images.unsplash.com/photo-1696791474537-dee1afb9ab17?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80" alt="">
+        </div>
+        <div class="elem">
+            <h1>Joe Root</h1>
+            <img src="https://images.unsplash.com/photo-1517999144091-3d9dca6d1e43?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1527&q=80" alt="">
+        </div>
+        <div class="elem">
+            <h1>Roman Reign</h1>
+            <img src="https://images.unsplash.com/photo-1506220926022-cc5c12acdb35?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="">
+        </div>
+    </div>
+
+    <script>
+        var elem = document.querySelectorAll(".elem");
+
+        elem.forEach(function (val) {
+
+            val.addEventListener("mouseenter", function(){
+                val.childNodes[3].style.opacity = 1
+            });
+            val.addEventListener("mouseleave", function(){
+                val.childNodes[3].style.opacity = 0
+            });
+            val.addEventListener("mousemove", function(dets){
+                val.childNodes[3].style.left = dets.x + "px"
+                val.childNodes[3].style.top = dets.y + "px"
+            });
+        })
+    </script>
+</body>
+</html>
